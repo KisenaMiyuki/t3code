@@ -23417,5 +23417,29 @@
         "stopped": "Slutade söka bland T3-verktyg"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Sparar en ögonblicksbild av projektets filer som dolda Git-refs efter varje tur, för turdiffar och återställning av filer. När det är av lämnar en återspolning filerna som de är.",
+  "baf0010ace2c616c": "Sparar en ögonblicksbild av filerna som dolda Git-refs efter varje tur, för turdiffar och återställning av filer. När det är av lämnar en återspolning filerna som de är. Projekt kan åsidosätta det.",
+  "0bf556f9b59ea96d": "Återställ checkpoint-ögonblicksbilder till standard",
+  "13ace25d5aeb82ae": "Slå på checkpoint-ögonblicksbilder igen",
+  "71af62c5ba1bcb2a": "Checkpoint-ögonblicksbilder",
+  "cfcf2b5c17dab67f": ["Det gick inte att rensa checkpoints på ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tog bort ", ["count"], " checkpoint-ref"],
+        "other": ["Tog bort ", ["count"], " checkpoint-refs"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Tar bort alla dolda checkpoint-refs som T3 Code har skapat i projektets repon, från alla trådar.",
+  "0fdf71df3fa24d0e": "Rensa…",
+  "7cd9e022f5c09047": "Rensa checkpoint-refs?",
+  "d717429aa52e264c": "Befintliga turer i projektet förlorar sina diffar, och att spola tillbaka till dem kan inte längre återställa filer. Dina grenar, commits och arbetsfiler påverkas inte. Det går inte att ångra.",
+  "2c3762d7feba032c": "Rensa",
+  "d94b11bf05c759c5": "checkpoints dolda git-refs ögonblicksbilder turdiffar återställ spola tillbaka filer",
+  "b9ce17cef622df49": "Rensa checkpoint-refs",
+  "17d9ed192ffe54bc": "ta bort rensa städa checkpoints dolda git-refs ögonblicksbilder"
 }

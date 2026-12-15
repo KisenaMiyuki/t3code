@@ -14342,5 +14342,8 @@
         "stopped": "Arrêt de la recherche d’outils T3"
       }
     ]
-  ]
+  ],
+  "ace6ffe7b2bd47eb": "Checkpoints",
+  "71af62c5ba1bcb2a": "Instantanés de checkpoint",
+  "61398fad88be452d": "Capture les fichiers sous forme de refs Git masquées après chaque tour, pour les diffs de tour et la restauration des fichiers. Désactivé, un retour en arrière laisse les fichiers tels quels."
 }

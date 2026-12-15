@@ -23589,5 +23589,29 @@
         "stopped": "Parou de pesquisar ferramentas do T3"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Salva um snapshot dos arquivos deste projeto como refs ocultas do Git após cada turno, para diffs de turno e reversão de arquivos. Quando desativado, voltar atrás mantém os arquivos como estão.",
+  "baf0010ace2c616c": "Salva um snapshot dos arquivos como refs ocultas do Git após cada turno, para diffs de turno e reversão de arquivos. Quando desativado, voltar atrás mantém os arquivos como estão. Projetos podem substituir isso.",
+  "0bf556f9b59ea96d": "Redefinir snapshots de checkpoint para o padrão",
+  "13ace25d5aeb82ae": "Reativar snapshots de checkpoint",
+  "71af62c5ba1bcb2a": "Snapshots de checkpoint",
+  "cfcf2b5c17dab67f": ["Não foi possível limpar os checkpoints em ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ref de checkpoint excluída"],
+        "other": [["count"], " refs de checkpoint excluídas"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Exclui todas as refs ocultas de checkpoint que o T3 Code criou nos repositórios deste projeto, de todas as threads.",
+  "0fdf71df3fa24d0e": "Limpar…",
+  "7cd9e022f5c09047": "Limpar refs de checkpoint?",
+  "d717429aa52e264c": "Os turnos existentes neste projeto perdem seus diffs, e voltar a eles não poderá mais reverter arquivos. Suas branches, commits e arquivos de trabalho não são alterados. Isso não pode ser desfeito.",
+  "2c3762d7feba032c": "Limpar",
+  "d94b11bf05c759c5": "checkpoints refs ocultas git snapshots diffs de turno reverter voltar arquivos",
+  "b9ce17cef622df49": "Limpar refs de checkpoint",
+  "17d9ed192ffe54bc": "excluir remover limpar checkpoints refs ocultas git snapshots"
 }

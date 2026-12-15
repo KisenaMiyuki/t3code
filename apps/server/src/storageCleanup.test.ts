@@ -28,6 +28,7 @@ import * as ServerConfig from "./config.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
 import * as CheckpointCaptureIndex from "./vcs/checkpointCaptureIndex.ts";
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
+import { CHECKPOINT_REFS_PREFIX } from "./vcs/VcsDriver.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
 import { approveLayoutCommands, layerTaskFoldersWithGit } from "./workspace/TaskFolders.testkit.ts";
 import * as GitManager from "./git/GitManager.ts";
@@ -395,6 +396,13 @@ const cleanupFixture = (
         subscribeChanges: Effect.succeed(Stream.empty),
       } as unknown as Settings.ServerSettingsService["Service"]),
       Effect.provideService(ProjectStore.ProjectStoreV2, {
+        get: (projectId: ProjectId) =>
+          Effect.sync(() => {
+            const workspaceRoot = projectRoots[Number(projectId.slice("project-".length)) - 1];
+            return workspaceRoot === undefined
+              ? Option.none()
+              : Option.some({ workspaceRoot, trackedFolders: [] });
+          }),
         list: () => Effect.sync(() => projectRoots.map((workspaceRoot) => ({ workspaceRoot }))),
         listShells: () =>
           Effect.sync(() =>
@@ -931,6 +939,24 @@ describe("checkpoint ref cleanup", () => {
         yield* service.runNow;
         expect(yield* listRefs()).toEqual([]);
         expect(yield* scopes).toEqual([]);
+      }).pipe(Effect.provide(Sqlite.layerMemory)),
+    ),
+  );
+
+  it.live("purges a project's checkpoint refs but keeps pre-rewind snapshots", () =>
+    runCleanupTest(
+      Effect.gen(function* () {
+        const { service, repo, command, addThread, listRefs } = yield* checkpointCleanupFixture();
+        const owned = [...(yield* addThread("active")), ...(yield* addThread("other"))];
+        const kept = [
+          `${CHECKPOINT_REFS_PREFIX}/scope/pre-rewind`,
+          "refs/t3/review-guide/run/base",
+        ];
+        for (const ref of kept) yield* command(repo, ["update-ref", ref, "HEAD"]);
+        expect(yield* service.purgeProjectCheckpointRefs(ProjectId.make("project-1"))).toEqual({
+          deletedRefs: owned.length,
+        });
+        expect(yield* listRefs()).toEqual(kept.toSorted());
       }).pipe(Effect.provide(Sqlite.layerMemory)),
     ),
   );

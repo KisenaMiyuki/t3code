@@ -39,6 +39,7 @@ A turn's diff shows only that turn's own edits, commits, and conflict fixes—ex
 - **Commits view** (web/desktop): Switch the Diff pane source picker to **Commits** to inspect the latest 100 local commits one by one.
 - **Commit links**: Links to local commits open in the Diff pane (follows **Settings → Diffs → Open pull requests in T3 Code**; `Cmd/Ctrl+Click` opens in browser).
 - **Multi-repo projects**: Use the repository picker in the Diff pane and expand per-repo rows in thread details. See [Projects with several repositories](./multi-repo-projects.md).
+- **Checkpoint snapshots**: Turn diffs and **Revert files too** come from snapshots T3 Code stores as hidden Git refs (`refs/t3/…`) in your repository after each turn. Turn **Checkpoint snapshots** off in **Settings → Source control & issues**, for every project or one project, to stop creating them; turns then show no diff and rewinds keep files as they are. With a project selected, **Purge checkpoint refs** deletes the ones already in its repositories, after which earlier turns lose their diffs and file reverts.
 
 ## Create, review, and merge pull requests
 

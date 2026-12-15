@@ -14334,5 +14334,8 @@
         "stopped": "Durchsuchen von T3-Tools abgebrochen"
       }
     ]
-  ]
+  ],
+  "ace6ffe7b2bd47eb": "Checkpoints",
+  "71af62c5ba1bcb2a": "Checkpoint-Snapshots",
+  "61398fad88be452d": "Speichert Dateien nach jeder Runde als versteckte Git-Refs, für Runden-Diffs und das Zurücksetzen von Dateien. Wenn aus, lassen Rücksprünge die Dateien unverändert."
 }

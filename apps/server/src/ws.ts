@@ -4515,6 +4515,8 @@ const layerWsRpc = (
                     new OrchestrationDispatchCommandError({ message: cause.message, cause }),
                 ),
               ),
+          [WS_METHODS.projectsPurgeCheckpointRefs]: (input) =>
+            storageCleanup.purgeProjectCheckpointRefs(input.projectId),
           [WS_METHODS.projectsCreateFromThread]: (input) =>
             threadWorkspace
               .promote(input)

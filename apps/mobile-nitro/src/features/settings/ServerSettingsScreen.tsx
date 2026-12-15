@@ -74,7 +74,7 @@ const PAGE_PROJECT_KEYS: Record<ServerSettingsPage, readonly ProjectScopedServer
     "sidebarAutoSettleOnMerge",
     "sidebarAutoSettleAfterDays",
   ],
-  "source-control": ["defaultAutoPull", "removeAgentCreditsOnMerge"],
+  "source-control": ["defaultAutoPull", "removeAgentCreditsOnMerge", "checkpointRefs"],
   worktrees: [
     "newWorktreesStartFromOrigin",
     "worktreeSubmodules",
@@ -880,6 +880,21 @@ export function ServerSettingsScreen() {
                 ),
               )}
             </GroupedSection>
+            {selectedTargets.every(
+              (entry) => entry.serverConfig.environment.capabilities.checkpointRefControls === true,
+            ) ? (
+              <GroupedSection title={m(msg("Checkpoints"))}>
+                {toggle(
+                  "checkpointRefs",
+                  m(msg("Checkpoint snapshots")),
+                  m(
+                    msg(
+                      "Snapshot files as hidden Git refs after each turn, for turn diffs and reverting files. When off, rewinds keep files as they are.",
+                    ),
+                  ),
+                )}
+              </GroupedSection>
+            ) : null}
             <GroupedSection title={m(msg("Default branch"))}>
               {toggle(
                 "defaultAutoPull",

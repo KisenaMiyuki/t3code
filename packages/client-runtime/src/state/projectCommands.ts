@@ -244,6 +244,14 @@ export function createProjectEnvironmentAtoms<R, E>(
       scheduler: projectScheduler,
       concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
     }),
+    purgeCheckpointRefs: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:projects:purge-checkpoint-refs",
+      tag: WS_METHODS.projectsPurgeCheckpointRefs,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.projectId}`,
+      },
+    }),
     writeFile: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:projects:write-file",
       tag: WS_METHODS.projectsWriteFile,

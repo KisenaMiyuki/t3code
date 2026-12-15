@@ -287,6 +287,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
         const layerCapture = Layer.fresh(CheckpointCaptureService.layer).pipe(
           Layer.provide(
             Layer.mergeAll(
+              ServerSettings.layerTest(),
               IdAllocator.layer,
               decoratedCheckpointServiceLayer({
                 materializeBaselineCheckpoint: () =>
@@ -406,6 +407,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
       const layerCapture = Layer.fresh(CheckpointCaptureService.layer).pipe(
         Layer.provide(
           Layer.mergeAll(
+            ServerSettings.layerTest(),
             IdAllocator.layer,
             decoratedCheckpointServiceLayer({
               materializeBaselineCheckpoint: () => Effect.die("the baseline is already ready"),
@@ -496,6 +498,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
       const layerCapture = Layer.fresh(CheckpointCaptureService.layer).pipe(
         Layer.provide(
           Layer.mergeAll(
+            ServerSettings.layerTest(),
             IdAllocator.layer,
             Layer.fresh(CheckpointService.layer).pipe(
               Layer.provide(
@@ -601,6 +604,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
       const layerCapture = Layer.fresh(CheckpointCaptureService.layer).pipe(
         Layer.provide(
           Layer.mergeAll(
+            ServerSettings.layerTest(),
             IdAllocator.layer,
             decoratedCheckpointServiceLayer({
               materializeBaselineCheckpoint: () =>
@@ -672,6 +676,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
       /** The git commands run since the last call, each as its subcommand and arguments. */
       readonly takeGitCommands: Effect.Effect<ReadonlyArray<ReadonlyArray<string>>>;
     }) => Effect.Effect<A, E, R>,
+    settings?: Parameters<typeof ServerSettings.layerTest>[0],
   ) =>
     Effect.gen(function* () {
       const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
@@ -727,6 +732,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
         Layer.fresh(CheckpointCaptureService.layer).pipe(
           Layer.provide(
             Layer.mergeAll(
+              ServerSettings.layerTest(settings),
               IdAllocator.layer,
               layerCheckpointService,
               observeEventSink(realEventSink, (events) =>
@@ -958,6 +964,32 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
           ].toSorted(),
         );
       }),
+    ),
+  );
+
+  it.effect("records a missing checkpoint without touching Git when a project turns refs off", () =>
+    withTrackedRepositories(
+      "capture-refs-off",
+      (thread) =>
+        Effect.gen(function* () {
+          const { root } = thread;
+          yield* thread.initRepository(root);
+          const recorded = yield* thread.turn(
+            1,
+            thread
+              .write(`${root}/README.md`, "# one\n")
+              .pipe(Effect.andThen(thread.takeGitCommands)),
+          );
+          assert.deepEqual(
+            recorded.map(({ ordinal, status }) => ({ ordinal, status })),
+            [
+              { ordinal: 0, status: "missing" },
+              { ordinal: 1, status: "missing" },
+            ],
+          );
+          assert.deepEqual(yield* thread.takeGitCommands, []);
+        }),
+      { projectSettingsOverrides: { [projectId]: { checkpointRefs: false } } },
     ),
   );
 

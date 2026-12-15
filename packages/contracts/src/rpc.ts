@@ -156,6 +156,9 @@ import {
 import {
   OrchestrationGetFullThreadDiffError,
   OrchestrationGetTurnDiffError,
+  ProjectPurgeCheckpointRefsError,
+  ProjectPurgeCheckpointRefsInput,
+  ProjectPurgeCheckpointRefsResult,
 } from "./checkpointDiff.ts";
 import {
   WorktreeSetupCancelInput,
@@ -530,6 +533,7 @@ export const WS_METHODS = {
   projectsEnsureScratch: "projects.ensureScratch",
   projectsCreateNew: "projects.createNew",
   projectsCreateFromThread: "projects.createFromThread",
+  projectsPurgeCheckpointRefs: "projects.purgeCheckpointRefs",
   threadsMoveWorkspace: "threads.moveWorkspace",
 
   shellOpenInEditor: "shell.openInEditor",
@@ -1833,6 +1837,12 @@ const WsProjectsCreateFromThreadRpc = Rpc.make(WS_METHODS.projectsCreateFromThre
   error: Schema.Union([OrchestrationDispatchCommandError, EnvironmentAuthorizationError]),
 });
 
+const WsProjectsPurgeCheckpointRefsRpc = Rpc.make(WS_METHODS.projectsPurgeCheckpointRefs, {
+  payload: ProjectPurgeCheckpointRefsInput,
+  success: ProjectPurgeCheckpointRefsResult,
+  error: Schema.Union([ProjectPurgeCheckpointRefsError, EnvironmentAuthorizationError]),
+});
+
 export const ThreadWorkspaceDestination = Schema.Union([
   Schema.Struct({ type: Schema.Literal("project"), projectId: ProjectId }),
   Schema.Struct({ type: Schema.Literal("scratch") }),
@@ -2874,6 +2884,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsProjectsEnsureScratchRpc,
   WsProjectsCreateNewRpc,
   WsProjectsCreateFromThreadRpc,
+  WsProjectsPurgeCheckpointRefsRpc,
   WsThreadsMoveWorkspaceRpc,
   WsProjectsWriteFileRpc,
   WsProjectsMutateRpc,

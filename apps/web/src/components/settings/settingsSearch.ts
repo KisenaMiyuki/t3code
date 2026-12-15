@@ -1441,6 +1441,20 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("pull request merge squash rebase last selected")],
   },
   {
+    id: "checkpoint-refs",
+    title: msg("Checkpoint snapshots"),
+    to: "/settings/source-control",
+    scope: "project-defaults",
+    searchTerms: [msg("checkpoints hidden git refs snapshots turn diffs revert rewind files")],
+  },
+  {
+    id: "purge-checkpoint-refs",
+    title: msg("Purge checkpoint refs"),
+    to: "/settings/source-control",
+    scope: "project-defaults",
+    searchTerms: [msg("delete remove clean checkpoints hidden git refs snapshots")],
+  },
+  {
     id: "issue-trackers",
     title: msg("Issue trackers"),
     to: "/settings/source-control",
