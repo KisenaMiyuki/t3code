@@ -110,7 +110,7 @@ jobs:
             launch_check: true
             save_pnpm_store: true
           - label: macOS x64
-            runner: macos-26
+            runner: macos-26-intel
             platform: mac
             target: dmg
             arch: x64
