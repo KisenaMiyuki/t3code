@@ -15406,5 +15406,8 @@
         "stopped": "Zatrzymano przeszukiwanie narzędzi T3"
       }
     ]
-  ]
+  ],
+  "ace6ffe7b2bd47eb": "Punkty kontrolne",
+  "71af62c5ba1bcb2a": "Migawki punktów kontrolnych",
+  "61398fad88be452d": "Zapisuje migawkę plików jako ukryte refy Git po każdej turze, na potrzeby diffów tur i przywracania plików. Gdy wyłączone, cofnięcie pozostawia pliki bez zmian."
 }

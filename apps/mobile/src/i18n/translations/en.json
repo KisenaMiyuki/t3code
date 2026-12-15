@@ -14064,5 +14064,8 @@
         "stopped": "Stopped searching T3 tools"
       }
     ]
-  ]
+  ],
+  "ace6ffe7b2bd47eb": "Checkpoints",
+  "71af62c5ba1bcb2a": "Checkpoint snapshots",
+  "61398fad88be452d": "Snapshot files as hidden Git refs after each turn, for turn diffs and reverting files. When off, rewinds keep files as they are."
 }

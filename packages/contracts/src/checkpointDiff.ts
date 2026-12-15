@@ -2,7 +2,7 @@ import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 import * as Struct from "effect/Struct";
 
-import { NonNegativeInt, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { NonNegativeInt, ProjectId, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
 
 /** Ends a checkpoint diff the server cut off at its output size limit. */
 export const CHECKPOINT_DIFF_TRUNCATED_MARKER = "\n\n[truncated]";
@@ -76,6 +76,20 @@ export class OrchestrationGetTurnDiffError extends Schema.TaggedError<Orchestrat
 
 export class OrchestrationGetFullThreadDiffError extends Schema.TaggedError<OrchestrationGetFullThreadDiffError>()(
   "OrchestrationGetFullThreadDiffError",
+  {
+    message: TrimmedNonEmptyString,
+    cause: Schema.optional(Schema.Defect()),
+  },
+) {}
+
+export const ProjectPurgeCheckpointRefsInput = Schema.Struct({ projectId: ProjectId });
+export type ProjectPurgeCheckpointRefsInput = typeof ProjectPurgeCheckpointRefsInput.Type;
+
+export const ProjectPurgeCheckpointRefsResult = Schema.Struct({ deletedRefs: NonNegativeInt });
+export type ProjectPurgeCheckpointRefsResult = typeof ProjectPurgeCheckpointRefsResult.Type;
+
+export class ProjectPurgeCheckpointRefsError extends Schema.TaggedError<ProjectPurgeCheckpointRefsError>()(
+  "ProjectPurgeCheckpointRefsError",
   {
     message: TrimmedNonEmptyString,
     cause: Schema.optional(Schema.Defect()),

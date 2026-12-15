@@ -23276,5 +23276,29 @@
         "stopped": "Stopped searching T3 tools"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Snapshot this project's files as hidden Git refs after each turn, for turn diffs and reverting files. When off, rewinds keep files as they are.",
+  "baf0010ace2c616c": "Snapshot files as hidden Git refs after each turn, for turn diffs and reverting files. When off, rewinds keep files as they are. Projects can override it.",
+  "0bf556f9b59ea96d": "Reset checkpoint snapshots to default",
+  "13ace25d5aeb82ae": "Turn checkpoint snapshots back on",
+  "71af62c5ba1bcb2a": "Checkpoint snapshots",
+  "cfcf2b5c17dab67f": ["Could not purge checkpoints on ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Deleted ", ["count"], " checkpoint ref"],
+        "other": ["Deleted ", ["count"], " checkpoint refs"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Delete every hidden checkpoint ref T3 Code created in this project's repositories, from every thread.",
+  "0fdf71df3fa24d0e": "Purge…",
+  "7cd9e022f5c09047": "Purge checkpoint refs?",
+  "d717429aa52e264c": "Existing turns in this project lose their diffs, and rewinding to them can no longer revert files. Your branches, commits and working files are not touched. This cannot be undone.",
+  "2c3762d7feba032c": "Purge",
+  "d94b11bf05c759c5": "checkpoints hidden git refs snapshots turn diffs revert rewind files",
+  "b9ce17cef622df49": "Purge checkpoint refs",
+  "17d9ed192ffe54bc": "delete remove clean checkpoints hidden git refs snapshots"
 }

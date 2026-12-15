@@ -23688,5 +23688,29 @@
         "stopped": "Arrêt de la recherche d’outils T3"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Capture les fichiers de ce projet sous forme de refs Git masquées après chaque tour, pour les diffs de tour et la restauration des fichiers. Désactivé, un retour en arrière laisse les fichiers tels quels.",
+  "baf0010ace2c616c": "Capture les fichiers sous forme de refs Git masquées après chaque tour, pour les diffs de tour et la restauration des fichiers. Désactivé, un retour en arrière laisse les fichiers tels quels. Les projets peuvent le remplacer.",
+  "0bf556f9b59ea96d": "Réinitialiser les instantanés de checkpoint par défaut",
+  "13ace25d5aeb82ae": "Réactiver les instantanés de checkpoint",
+  "71af62c5ba1bcb2a": "Instantanés de checkpoint",
+  "cfcf2b5c17dab67f": ["Impossible de purger les checkpoints sur ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ref de checkpoint supprimée"],
+        "other": [["count"], " refs de checkpoint supprimées"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Supprime toutes les refs de checkpoint masquées que T3 Code a créées dans les dépôts de ce projet, pour tous les fils.",
+  "0fdf71df3fa24d0e": "Purger…",
+  "7cd9e022f5c09047": "Purger les refs de checkpoint ?",
+  "d717429aa52e264c": "Les tours existants de ce projet perdent leurs diffs, et revenir à l'un d'eux ne peut plus restaurer les fichiers. Vos branches, commits et fichiers de travail ne sont pas modifiés. Cette action est irréversible.",
+  "2c3762d7feba032c": "Purger",
+  "d94b11bf05c759c5": "checkpoints refs git masquées instantanés diffs de tour restaurer retour en arrière fichiers",
+  "b9ce17cef622df49": "Purger les refs de checkpoint",
+  "17d9ed192ffe54bc": "supprimer retirer nettoyer checkpoints refs git masquées instantanés"
 }

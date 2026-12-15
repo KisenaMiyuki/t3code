@@ -168,6 +168,7 @@ const layerFor = (state: State) => {
     Layer.fresh(CheckpointCaptureService.layer).pipe(
       Layer.provide(
         Layer.mergeAll(
+          ServerSettings.layerTest(),
           layerRuntime,
           layerCheckpoints,
           layerEventSink,

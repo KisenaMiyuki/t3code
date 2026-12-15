@@ -5,6 +5,7 @@ import {
   GitCommandError,
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
+  ProjectPurgeCheckpointRefsError,
   StorageCleanupReportEntry,
   trimAsciiWhitespace,
 } from "@t3tools/contracts";
@@ -66,6 +67,7 @@ import { isFilesystemRoot, managedWorktreesDirectories } from "./worktreesDirect
 import * as CheckpointCaptureIndex from "./vcs/checkpointCaptureIndex.ts";
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import { isNonRepositoryGitStderr } from "./vcs/GitVcsDriverCore.ts";
+import { CHECKPOINT_REFS_PREFIX } from "./vcs/VcsDriver.ts";
 import {
   isLinkedWorktree,
   removeLinkedWorktree,
@@ -125,6 +127,7 @@ const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const REPORT_ENTRY_LIMIT = 200;
 const WORKTREE_BYTES_ENTRY_LIMIT = 2_000_000;
 const isGitCommandError = Schema.is(GitCommandError);
+const isProjectPurgeCheckpointRefsError = Schema.is(ProjectPurgeCheckpointRefsError);
 const errorCode = (error: PlatformError) =>
   error.cause instanceof Error && "code" in error.cause ? error.cause.code : undefined;
 
@@ -341,6 +344,10 @@ export class StorageCleanup extends Context.Service<
   StorageCleanup,
   {
     readonly runNow: Effect.Effect<StorageCleanupReport, ServerSettingsError>;
+    /** Deletes every checkpoint ref in the repositories of a project, whatever thread made it. */
+    readonly purgeProjectCheckpointRefs: (
+      projectId: ProjectId,
+    ) => Effect.Effect<{ readonly deletedRefs: number }, ProjectPurgeCheckpointRefsError>;
     readonly latestReport: Effect.Effect<StorageCleanupReport | null>;
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
@@ -2551,6 +2558,81 @@ const make = Effect.gen(function* () {
       yield* Effect.yieldNow;
     }
   });
+  const purgeProjectCheckpointRefs = Effect.fn("StorageCleanup.purgeProjectCheckpointRefs")(
+    function* (projectId: ProjectId) {
+      const project = yield* projectStore.get(projectId);
+      if (Option.isNone(project)) {
+        return yield* new ProjectPurgeCheckpointRefsError({ message: "Project not found." });
+      }
+      const { workspaceRoot, trackedFolders } = project.value;
+      const folders = [
+        workspaceRoot,
+        ...trackedFolders.map((folder) => path.resolve(workspaceRoot, folder.path)),
+      ];
+      // Worktrees and tracked folders can share a repository; its refs live in the common dir.
+      const repositories = new Map<string, string>();
+      for (const cwd of folders) {
+        if (isWslSharePath(cwd) || !(yield* fs.exists(cwd))) continue;
+        const result = yield* git.execute({
+          operation: "StorageCleanup.purgeCheckpointRepository",
+          cwd,
+          args: ["rev-parse", "--path-format=absolute", "--git-common-dir"],
+          allowNonZeroExit: true,
+        });
+        if (result.exitCode !== 0) continue;
+        const commonDir = yield* fs.realPath(result.stdout.trim());
+        if (!repositories.has(commonDir)) repositories.set(commonDir, cwd);
+      }
+      let deletedRefs = 0;
+      for (const [commonDir, cwd] of repositories) {
+        // A listing cut off at its byte limit leaves refs for another pass.
+        for (let truncated = true; truncated;) {
+          const listed = yield* git.execute({
+            operation: "StorageCleanup.listProjectCheckpointRefs",
+            cwd,
+            args: [
+              "for-each-ref",
+              "--format=%(refname)",
+              "refs/t3/checkpoints/",
+              `${CHECKPOINT_REFS_PREFIX}/`,
+            ],
+            maxOutputBytes: 16 * 1024 * 1024,
+          });
+          // A failed rewind's pre-rewind ref is the only copy of the folder it replaced.
+          const refs = listed.stdout
+            .split("\n")
+            .filter((ref) => ref.length > 0 && !ref.endsWith("/pre-rewind"));
+          truncated = listed.stdoutTruncated && refs.length > 0;
+          if (refs.length === 0) break;
+          yield* git.execute({
+            operation: "StorageCleanup.purgeProjectCheckpointRefs",
+            cwd,
+            args: ["update-ref", "--no-deref", "-z", "--stdin"],
+            stdin: refs.map((ref) => `delete ${ref}\0\0`).join(""),
+          });
+          yield* CheckpointCaptureIndex.removeForScopes(
+            fs,
+            path,
+            commonDir,
+            new Set(refs.map((ref) => ref.slice(0, ref.lastIndexOf("/") + 1))),
+          );
+          deletedRefs += refs.length;
+        }
+      }
+      yield* Effect.logInfo("purged project checkpoint refs", { projectId, deletedRefs });
+      return { deletedRefs };
+    },
+    Effect.catchIf(
+      (cause) => !isProjectPurgeCheckpointRefsError(cause),
+      (cause) =>
+        Effect.fail(
+          new ProjectPurgeCheckpointRefsError({
+            message: `Could not purge checkpoint refs: ${cleanupFailureReason(cause)}`,
+            cause,
+          }),
+        ),
+    ),
+  );
   // Only deleted threads' worktrees wait on session stops: any stop while one waits, or a stop inside one kept for another reason.
   // A deletion stays pending until a sweep that started after it finishes.
   let deletedWorktreeWaits = true;
@@ -2773,6 +2855,7 @@ const make = Effect.gen(function* () {
   yield* start();
   return StorageCleanup.of({
     runNow,
+    purgeProjectCheckpointRefs,
     latestReport: SubscriptionRef.get(reportRef),
     reports: SubscriptionRef.changes(reportRef),
     drain: worker.drain,

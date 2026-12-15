@@ -25269,5 +25269,31 @@
         "stopped": "Zatrzymano przeszukiwanie narzędzi T3"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Zapisuje migawkę plików tego projektu jako ukryte refy Git po każdej turze, na potrzeby diffów tur i przywracania plików. Gdy wyłączone, cofnięcie pozostawia pliki bez zmian.",
+  "baf0010ace2c616c": "Zapisuje migawkę plików jako ukryte refy Git po każdej turze, na potrzeby diffów tur i przywracania plików. Gdy wyłączone, cofnięcie pozostawia pliki bez zmian. Projekty mogą to nadpisać.",
+  "0bf556f9b59ea96d": "Przywróć domyślne migawki punktów kontrolnych",
+  "13ace25d5aeb82ae": "Włącz ponownie migawki punktów kontrolnych",
+  "71af62c5ba1bcb2a": "Migawki punktów kontrolnych",
+  "cfcf2b5c17dab67f": ["Nie udało się usunąć punktów kontrolnych na ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usunięto ", ["count"], " ref punktu kontrolnego"],
+        "few": ["Usunięto ", ["count"], " refy punktów kontrolnych"],
+        "many": ["Usunięto ", ["count"], " refów punktów kontrolnych"],
+        "other": ["Usunięto ", ["count"], " refu punktów kontrolnych"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Usuwa wszystkie ukryte refy punktów kontrolnych utworzone przez T3 Code w repozytoriach tego projektu, ze wszystkich wątków.",
+  "0fdf71df3fa24d0e": "Wyczyść…",
+  "7cd9e022f5c09047": "Wyczyścić refy punktów kontrolnych?",
+  "d717429aa52e264c": "Istniejące tury w tym projekcie stracą swoje diffy, a cofnięcie do nich nie przywróci już plików. Gałęzie, commity i pliki robocze pozostaną nietknięte. Tej operacji nie można cofnąć.",
+  "2c3762d7feba032c": "Wyczyść",
+  "d94b11bf05c759c5": "punkty kontrolne ukryte refy git migawki diffy tur przywracanie cofanie pliki",
+  "b9ce17cef622df49": "Wyczyść refy punktów kontrolnych",
+  "17d9ed192ffe54bc": "usuń wyczyść punkty kontrolne ukryte refy git migawki"
 }

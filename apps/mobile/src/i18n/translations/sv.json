@@ -14154,5 +14154,8 @@
         "stopped": "Slutade söka bland T3-verktyg"
       }
     ]
-  ]
+  ],
+  "ace6ffe7b2bd47eb": "Checkpoints",
+  "71af62c5ba1bcb2a": "Checkpoint-ögonblicksbilder",
+  "61398fad88be452d": "Sparar en ögonblicksbild av filerna som dolda Git-refs efter varje tur, för turdiffar och återställning av filer. När det är av lämnar en återspolning filerna som de är."
 }

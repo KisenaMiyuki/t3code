@@ -29,6 +29,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 
 import { isGitImport, parseTurnDiffFilesFromNumstat } from "../checkpointing/Diffs.ts";
 import type { CheckpointStoreError } from "../checkpointing/Errors.ts";
@@ -37,6 +38,7 @@ import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import { CHECKPOINT_REFS_PREFIX } from "../vcs/VcsDriver.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
+import type * as ServerSettings from "../serverSettings.ts";
 
 const ROOT_CHECKPOINT_SCOPE_NAME = "root";
 // The provider turn waits on the baseline, so a workspace too slow for this starts without one.
@@ -301,6 +303,16 @@ const scopeRef = Effect.fnUntraced(function* (scopeId: CheckpointScopeId, name: 
   const scopeKey = Hex.encode(digest).slice(0, 32);
   return CheckpointRef.make(`${CHECKPOINT_REFS_PREFIX}/${Base64Url.encode(scopeKey)}/${name}`);
 });
+
+/** Whether turns in a project snapshot their folders. Unreadable settings keep the default. */
+export const checkpointRefsEnabled = (
+  settings: ServerSettings.ServerSettingsService["Service"],
+  projectId: ProjectId,
+) =>
+  settings.getSettings.pipe(
+    Effect.map((current) => resolveProjectSettings(current, projectId).settings.checkpointRefs),
+    Effect.orElseSucceed(() => true),
+  );
 
 export const checkpointRefForScopeOrdinal = Effect.fn("checkpointRefForScopeOrdinal")(
   (input: { readonly scopeId: CheckpointScopeId; readonly ordinalWithinScope: number }) =>

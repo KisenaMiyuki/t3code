@@ -23651,5 +23651,29 @@
         "stopped": "Durchsuchen von T3-Tools abgebrochen"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Speichert die Dateien dieses Projekts nach jeder Runde als versteckte Git-Refs, für Runden-Diffs und das Zurücksetzen von Dateien. Wenn aus, lassen Rücksprünge die Dateien unverändert.",
+  "baf0010ace2c616c": "Speichert Dateien nach jeder Runde als versteckte Git-Refs, für Runden-Diffs und das Zurücksetzen von Dateien. Wenn aus, lassen Rücksprünge die Dateien unverändert. Projekte können dies überschreiben.",
+  "0bf556f9b59ea96d": "Checkpoint-Snapshots auf Standard zurücksetzen",
+  "13ace25d5aeb82ae": "Checkpoint-Snapshots wieder einschalten",
+  "71af62c5ba1bcb2a": "Checkpoint-Snapshots",
+  "cfcf2b5c17dab67f": ["Checkpoints auf ", ["label"], " konnten nicht gelöscht werden"],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Checkpoint-Ref gelöscht"],
+        "other": [["count"], " Checkpoint-Refs gelöscht"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Löscht alle versteckten Checkpoint-Refs, die T3 Code in den Repositorys dieses Projekts angelegt hat, aus allen Threads.",
+  "0fdf71df3fa24d0e": "Bereinigen…",
+  "7cd9e022f5c09047": "Checkpoint-Refs bereinigen?",
+  "d717429aa52e264c": "Bestehende Runden in diesem Projekt verlieren ihre Diffs, und ein Rücksprung zu ihnen kann keine Dateien mehr zurücksetzen. Branches, Commits und Arbeitsdateien bleiben unberührt. Dies kann nicht rückgängig gemacht werden.",
+  "2c3762d7feba032c": "Bereinigen",
+  "d94b11bf05c759c5": "Checkpoints versteckte Git-Refs Snapshots Runden-Diffs zurücksetzen Rücksprung Dateien",
+  "b9ce17cef622df49": "Checkpoint-Refs bereinigen",
+  "17d9ed192ffe54bc": "löschen entfernen bereinigen Checkpoints versteckte Git-Refs Snapshots"
 }

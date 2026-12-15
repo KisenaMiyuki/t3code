@@ -1213,6 +1213,10 @@ export const layer: Layer.Layer<
     ) {
       // Side chats share the parent's worktree; a snapshot would capture the parent's edits.
       if (input.appThread.lineage.sideChat === true) return;
+      if (
+        !(yield* CheckpointService.checkpointRefsEnabled(serverSettings, input.appThread.projectId))
+      )
+        return;
       yield* checkpointService
         .captureBaseline({
           scope: input.checkpointScope,

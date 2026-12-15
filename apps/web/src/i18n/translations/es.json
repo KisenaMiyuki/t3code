@@ -23580,5 +23580,29 @@
         "stopped": "Se dejó de buscar herramientas de T3"
       }
     ]
-  ]
+  ],
+  "7ab984c953f6b98f": "Guarda una instantánea de los archivos de este proyecto como refs ocultas de Git después de cada turno, para los diffs de turno y para revertir archivos. Si está desactivado, al rebobinar los archivos se quedan como están.",
+  "baf0010ace2c616c": "Guarda una instantánea de los archivos como refs ocultas de Git después de cada turno, para los diffs de turno y para revertir archivos. Si está desactivado, al rebobinar los archivos se quedan como están. Los proyectos pueden sobrescribirlo.",
+  "0bf556f9b59ea96d": "Restablecer las instantáneas de checkpoint al valor predeterminado",
+  "13ace25d5aeb82ae": "Volver a activar las instantáneas de checkpoint",
+  "71af62c5ba1bcb2a": "Instantáneas de checkpoint",
+  "cfcf2b5c17dab67f": ["No se pudieron purgar los checkpoints en ", ["label"]],
+  "fee3850efbade8e0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se eliminó ", ["count"], " ref de checkpoint"],
+        "other": ["Se eliminaron ", ["count"], " refs de checkpoint"]
+      }
+    ]
+  ],
+  "9c5f3a21db258a90": "Elimina todas las refs ocultas de checkpoint que T3 Code creó en los repositorios de este proyecto, de todos los hilos.",
+  "0fdf71df3fa24d0e": "Purgar…",
+  "7cd9e022f5c09047": "¿Purgar las refs de checkpoint?",
+  "d717429aa52e264c": "Los turnos existentes de este proyecto pierden sus diffs, y rebobinar hasta ellos ya no puede revertir archivos. Tus ramas, commits y archivos de trabajo no se tocan. Esto no se puede deshacer.",
+  "2c3762d7feba032c": "Purgar",
+  "d94b11bf05c759c5": "checkpoints refs ocultas git instantáneas diffs de turno revertir rebobinar archivos",
+  "b9ce17cef622df49": "Purgar refs de checkpoint",
+  "17d9ed192ffe54bc": "eliminar quitar limpiar checkpoints refs ocultas git instantáneas"
 }
