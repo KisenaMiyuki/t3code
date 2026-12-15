@@ -2,9 +2,10 @@ name: Fork build
 
 # Builds unsigned desktop apps and CLI archives for every platform on
 # GitHub-hosted runners, for forks that lack the Blacksmith runners, release
-# secrets and relay state that release.yml needs. Nothing is published: the
-# packages are this run's artifacts. Signing turns on per platform when the
-# repository holds the same signing secrets release.yml uses.
+# secrets and relay state that release.yml needs, plus an Android APK and an
+# iOS simulator app. Nothing is published: the packages are this run's
+# artifacts. Desktop signing turns on per platform when the repository holds
+# the signing secrets release.yml uses.
 
 on:
   workflow_dispatch:
@@ -13,6 +14,11 @@ on:
         description: Version to stamp on the packages (default <package version>-fork.<run number>)
         required: false
         type: string
+      mobile:
+        description: Also build the mobile app (Android APK, iOS simulator app)
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   actions: read
@@ -177,3 +183,104 @@ jobs:
       cli_archive: ${{ matrix.cli_archive }}
       launch_check: ${{ matrix.launch_check }}
       save_pnpm_store: ${{ matrix.save_pnpm_store }}
+
+  # A release APK signed with the debug key: installable by hand, not on Play.
+  android:
+    name: Android APK
+    if: inputs.mobile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      APP_VARIANT: preview
+      EXPO_NO_GIT_STATUS: "1"
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/mobile... --filter=@t3tools/scripts...
+
+      - name: Setup Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build APK
+        working-directory: apps/mobile
+        run: |
+          vp exec expo prebuild --clean --platform android --no-install
+          cd android
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-android-arm64
+          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          compression-level: 0
+
+  # Runs in the iOS Simulator only; a device build needs an Apple signing identity.
+  ios:
+    name: iOS simulator app
+    if: inputs.mobile
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      APP_VARIANT: preview
+      EXPO_NO_GIT_STATUS: "1"
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Select newest Xcode
+        shell: bash
+        run: |
+          xcode="$(ls -d /Applications/Xcode_*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/mobile... --filter=@t3tools/scripts...
+
+      - name: Build simulator app
+        shell: bash
+        working-directory: apps/mobile
+        run: |
+          set -euo pipefail
+          vp exec expo prebuild --clean --platform ios --no-install
+          (cd ios && pod install)
+          workspace="$(ls -d ios/*.xcworkspace | head -n 1)"
+          scheme="$(basename "$workspace" .xcworkspace)"
+          xcrun xcodebuild -workspace "$workspace" -scheme "$scheme" \
+            -configuration Release -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/ios-build" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO build
+          mkdir -p "$RUNNER_TEMP/ios-app"
+          app="$(ls -d "$RUNNER_TEMP"/ios-build/Build/Products/Release-iphonesimulator/*.app | head -n 1)"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/ios-app/$(basename "$app").zip"
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-ios-simulator
+          path: ${{ runner.temp }}/ios-app/*.zip
+          if-no-files-found: error
+          compression-level: 0
